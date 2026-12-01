@@ -1,0 +1,30 @@
+use lib $?FILE.IO.parent(2).add('lib');
+use Day01;
+use Test;
+
+my $input = q:to/END/;
+57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76
+END
+
+is part1($input), 186276, "Day 01 -- Part 1";
+is part2($input), 193050, "Day 01 -- Part 2";

@@ -1,0 +1,26 @@
+#!/usr/bin/env raku
+
+unit sub MAIN(Str $day is copy, Bool :t(:$test) = False);
+use lib $?FILE.IO.parent(2).add('lib');
+
+$day = '0' ~ $day if $day.chars < 2;
+require ::("Day$day") <&part1 &part2 &get-input>;
+
+sub print-title(Str $title, Int $width = 50) {
+    say '=' x $width;
+    say (' ' x ($width - $title.chars)/2) ~ $title;
+    say '=' x $width;
+}
+
+if $test {
+    my $test-dir = $?FILE.IO.parent(2).add('t');
+    print-title "Tests for Day $day";
+    shell "$*EXECUTABLE $test-dir/Day$day.rakutest";
+    say "";
+}
+
+my $input = get-input;
+
+print-title "Solutions for Day $day";
+say "Day $day -- Part 1: " ~ part1($input);
+say "Day $day -- Part 2: " ~ part2($input);
