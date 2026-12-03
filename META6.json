@@ -2,6 +2,7 @@
     "name": "aoc2026",
     "resources": [
 	"01.txt",
-	"02.txt"
+	"02.txt",
+	"03.txt"
     ]
 }
