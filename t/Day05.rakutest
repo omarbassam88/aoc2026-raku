@@ -1,0 +1,8 @@
+use lib $?FILE.IO.parent(2).add('lib');
+use Day05;
+use Test;
+
+my $input = '[9] [*9] [/2] [1->9] [oct] [bksp]';
+
+is part1($input), 4268, "Day 05 -- Part 1";
+is part2($input), 35332647, "Day 05 -- Part 1";
